@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>盘后解析</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 登录页 -->
+  <div id="login" class="login-page">
+    <div class="login-box">
+      <h1>盘后解析</h1>
+      <p class="login-sub">登录后查看当日分析</p>
+      <input id="login-name" placeholder="账号" type="text">
+      <input id="login-pass" placeholder="密码" type="password">
+      <button id="login-btn" class="primary">登录</button>
+    </div>
+  </div>
+
+  <!-- 主应用 -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="brand">盘后解析</div>
+      <div id="user-label" class="user-label"></div>
+      <button id="logout-btn" class="quiet" data-do="logout">退出</button>
+    </header>
+
+    <nav class="rail" id="rail"></nav>
+
+    <main class="workbody">
+      <div id="breadcrumb" class="breadcrumb"></div>
+      <div id="content" class="content"></div>
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav"></nav>
+  </div>
+
+  <!-- 确认对话框 -->
+  <dialog id="confirm-dialog">
+    <p id="confirm-msg"></p>
+    <div class="dialog-actions">
+      <button id="confirm-cancel">取消</button>
+      <button id="confirm-ok" class="primary">确认</button>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
