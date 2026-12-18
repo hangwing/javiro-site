@@ -318,4 +318,4 @@ document.getElementById('logout-btn').onclick = function() {
 };
 
 document.getElementById('login-name').value = 'admin';
-document.getElementById('login-pass').value = 'admin123';
+document.getElementById('login-pass').value = 'Qwe2857228587';
