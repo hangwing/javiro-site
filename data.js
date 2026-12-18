@@ -2,7 +2,7 @@
 const EMBED = {
   user: {
     name: 'admin',
-    password: 'admin123',
+    password: 'Qwe2857228587',
     grants: ['market','rotation','chains','sectors','watch','fund','regular','active','second','third','center','review'],
     admin: true
   },
