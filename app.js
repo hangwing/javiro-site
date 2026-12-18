@@ -32,7 +32,7 @@ const BOTTOM_NAV = [
 ];
 
 // ========== 登录 ==========
-function login() {
+function doLogin() {
   const name = document.getElementById('login-name').value;
   const password = document.getElementById('login-pass').value;
   if (!name || !password) return;
@@ -309,9 +309,9 @@ function notify(msg) {
 }
 
 // ========== 事件绑定 ==========
-document.getElementById('login-btn').onclick = login;
+document.getElementById('login-btn').onclick = doLogin;
 document.getElementById('login-pass').addEventListener('keypress', function(e) {
-  if (e.key === 'Enter') login();
+  if (e.key === 'Enter') doLogin();
 });
 document.getElementById('logout-btn').onclick = function() {
   location.reload();
