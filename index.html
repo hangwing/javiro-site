@@ -297,7 +297,7 @@ dialog::backdrop { background: rgba(0,0,0,0.6); }
       <p class="login-sub">登录后查看当日分析</p>
       <input id="login-name" placeholder="账号" type="text">
       <input id="login-pass" placeholder="密码" type="password">
-      <button id="login-btn" class="primary">登录</button>
+      <button id="login-btn" class="primary" onclick="doLogin()">登录</button>
     </div>
   </div>
   <div id="app" hidden>
@@ -865,16 +865,24 @@ function notify(msg) {
 }
 
 // ========== 事件绑定 ==========
-document.getElementById('login-btn').onclick = doLogin;
-document.getElementById('login-pass').addEventListener('keypress', function(e) {
-  if (e.key === 'Enter') doLogin();
-});
-document.getElementById('logout-btn').onclick = function() {
-  location.reload();
-};
+function bindEvents() {
+  document.getElementById('login-btn').onclick = doLogin;
+  document.getElementById('login-pass').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') doLogin();
+  });
+  document.getElementById('logout-btn').onclick = function() {
+    location.reload();
+  };
 
-document.getElementById('login-name').value = 'admin';
-document.getElementById('login-pass').value = 'Qwe2857228587';
+  document.getElementById('login-name').value = 'admin';
+  document.getElementById('login-pass').value = 'Qwe2857228587';
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bindEvents);
+} else {
+  bindEvents();
+}
 
 </script>
 </body>
