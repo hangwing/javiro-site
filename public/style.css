@@ -1,0 +1,282 @@
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d28;
+  --surface2: #242837;
+  --border: #2d3245;
+  --text: #e8eaf0;
+  --text2: #9ca3b8;
+  --text3: #6b7280;
+  --accent: #3b82f6;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #eab308;
+  --radius: 10px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 登录页 */
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+.login-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+.login-box h1 { font-size: 24px; margin-bottom: 8px; }
+.login-sub { color: var(--text2); font-size: 13px; margin-bottom: 24px; }
+.login-box input {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 15px;
+  margin-bottom: 12px;
+  outline: none;
+}
+.login-box input:focus { border-color: var(--accent); }
+
+/* 顶栏 */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand { font-size: 17px; font-weight: 600; }
+.user-label { color: var(--text2); font-size: 13px; }
+
+/* 侧边栏 */
+.rail {
+  width: 184px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 8px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  position: fixed;
+  left: 0;
+  top: 49px;
+  bottom: 0;
+  overflow-y: auto;
+}
+.rail button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  color: var(--text2);
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.rail button:hover { background: var(--surface2); color: var(--text); }
+.rail button.active { background: var(--accent); color: #fff; }
+
+/* 主内容区 */
+.workbody {
+  margin-left: 0;
+  padding: 16px;
+  min-height: calc(100vh - 49px);
+}
+@media (min-width: 1101px) {
+  .rail { display: flex; }
+  .workbody { margin-left: 184px; }
+}
+
+/* 面包屑 */
+.breadcrumb {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 12px;
+}
+.breadcrumb a { color: var(--accent); cursor: pointer; }
+
+/* 卡片 */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.card summary {
+  padding: 14px 16px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.card summary::-webkit-details-marker { display: none; }
+.card summary::before {
+  content: '▸';
+  color: var(--text3);
+  transition: transform 0.2s;
+  font-size: 12px;
+}
+.card[open] summary::before { transform: rotate(90deg); }
+.card-body { padding: 0 16px 14px; }
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.tag-good { background: rgba(34,197,94,0.15); color: var(--green); }
+.tag-watch { background: rgba(234,179,8,0.15); color: var(--yellow); }
+.tag-bad { background: rgba(239,68,68,0.15); color: var(--red); }
+.tag-neutral { background: var(--surface2); color: var(--text2); }
+
+/* 底部导航 */
+.bottom-nav {
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+.bottom-nav button {
+  flex: 1;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  color: var(--text3);
+  font-size: 12px;
+  cursor: pointer;
+}
+.bottom-nav button.active { color: var(--accent); }
+
+/* 按钮 */
+button {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+}
+button:hover { border-color: var(--accent); }
+button.primary {
+  width: 100%;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  padding: 12px;
+  font-size: 15px;
+}
+button.quiet { background: transparent; border: none; color: var(--text2); }
+button.quiet:hover { color: var(--text); }
+
+/* 表格 */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--text2); font-weight: 500; font-size: 12px; }
+td { color: var(--text); }
+
+/* 涨跌色 */
+.up { color: var(--green); }
+.down { color: var(--red); }
+
+/* 图表 */
+.chart-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 12px 0;
+}
+.chart-periods {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.chart-periods button {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.chart-periods button.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* 对话框 */
+dialog {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 24px;
+  max-width: 360px;
+  width: 90%;
+}
+dialog::backdrop { background: rgba(0,0,0,0.6); }
+.dialog-actions { display: flex; gap: 12px; margin-top: 20px; }
+.dialog-actions button { flex: 1; }
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 80px;
+  right: 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13px;
+  z-index: 100;
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* 加载 */
+.loading { text-align: center; padding: 40px; color: var(--text3); }
+
+/* 仪表盘概览 */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 768px) {
+  .overview-grid { grid-template-columns: 1fr; }
+}
